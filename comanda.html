@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Restaurante</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login -->
+    <div id="tela-login" class="tela">
+        <h2>Login</h2>
+        <input type="text" id="login-usuario" placeholder="Usuário">
+        <input type="password" id="login-senha" placeholder="Senha">
+        <button onclick="login()">Entrar</button>
+    </div>
+
+    <!-- Menu Principal -->
+    <div id="tela-menu" class="tela">
+        <h2>Menu Principal</h2>
+        <button onclick="mostrarTela('tela-produto')">Cadastro de Produto</button>
+        <button onclick="mostrarTela('tela-mesa')">Cadastro de Mesa</button>
+        <button onclick="mostrarTela('tela-pedido')">Cadastro de Pedido</button>
+        <button onclick="mostrarTela('tela-usuario')">Cadastro de Usuário</button>
+        <button onclick="logout()">Sair</button>
+    </div>
+
+    <!-- Cadastro de Produto -->
+    <div id="tela-produto" class="tela">
+        <h2>Cadastro de Produto</h2>
+        <input type="text" id="produto-nome" placeholder="Nome do Produto">
+        <input type="number" id="produto-preco" placeholder="Preço">
+        <button onclick="salvarProduto()">Salvar Produto</button>
+        <button onclick="mostrarTela('tela-menu')">Voltar</button>
+
+        <h3>Produtos Cadastrados</h3>
+        <table id="tabela-produtos">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Preço</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Cadastro de Mesa -->
+    <div id="tela-mesa" class="tela">
+        <h2>Cadastro de Mesa</h2>
+        <input type="number" id="mesa-numero" placeholder="Número da Mesa">
+        <button onclick="salvarMesa()">Salvar Mesa</button>
+        <button onclick="mostrarTela('tela-menu')">Voltar</button>
+
+        <h3>Mesas Cadastradas</h3>
+        <table id="tabela-mesas">
+            <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Cadastro de Pedido -->
+    <div id="tela-pedido" class="tela">
+        <h2>Cadastro de Pedido</h2>
+        <input type="text" id="pedido-desc" placeholder="Descrição do Pedido">
+        <button onclick="salvarPedido()">Salvar Pedido</button>
+        <button onclick="mostrarTela('tela-menu')">Voltar</button>
+
+        <h3>Pedidos Cadastrados</h3>
+        <table id="tabela-pedidos">
+            <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Cadastro de Usuário -->
+    <div id="tela-usuario" class="tela">
+        <h2>Cadastro de Usuário</h2>
+        <input type="text" id="usuario-nome" placeholder="Nome do Usuário">
+        <input type="password" id="usuario-senha" placeholder="Senha">
+        <button onclick="salvarUsuario()">Salvar Usuário</button>
+        <button onclick="mostrarTela('tela-menu')">Voltar</button>
+
+        <h3>Usuários Cadastrados</h3>
+        <table id="tabela-usuarios">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Senha</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
